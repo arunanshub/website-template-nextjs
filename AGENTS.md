@@ -23,3 +23,11 @@ Verify any claim here under `next build && next start`; `next dev` renders every
 - `prefetch()` / `navigation()` (`next/cache`) defer one subtree in a `<Suspense>`: `prefetch()` keeps it out of the App Shell, `navigation()` also out of per-link prefetches. Prerenders still include the content. `ensureStatic = 'shell'` / `'prefetch'` apply the same boundary route-wide.
 - `io()` (`next/cache`) before `Date.now()`, `Math.random()`, `crypto.randomUUID()` or sync DB reads: suspends during prerender, no-op inside `'use cache'`, works in client components via `use(io())`, allowed under `'navigation'`. Prefer it to `connection()` (`next/server`), which stops prerendering entirely and fails `'navigation'`.
 - `<Link prefetch={true}>` into a fully static page is served from the static cache (cheap); into a page with runtime data, it is a server render per visible link, so prefetch on hover, focus or touch instead (`prefetch={intent ? true : 'auto'}`).
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

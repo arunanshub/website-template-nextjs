@@ -11,15 +11,12 @@ const nextConfig: NextConfig = {
   output: env.OUTPUT_MODE,
 
   experimental: {
-    agentFeedback: true,
-
     // ux improvement
     cachedNavigations: true,
 
     // build output improvement
     turbopackCrossModuleConstants: true,
     turbopackChunking: { generateComponentChunks: true },
-    serverMinification: true,
     turbopackCjsTreeShaking: true,
     turbopackCjsScopeHoisting: true,
     turbopackPluginRuntimeStrategy: 'workerThreads',
@@ -27,12 +24,12 @@ const nextConfig: NextConfig = {
 
     // DX improvement
     requestInsights: true,
-    turbopackGc: true,
     serverComponentsHmrCancellation: true,
     turbopackLazyDynamicImports: true,
     memoryBasedWorkersCount: true,
     workerThreads: true,
     turbopackImportTypeBytes: true,
+    turbopackFileTracingForDev: true,
 
     // perf
     turbopackRustReactCompiler: true,
