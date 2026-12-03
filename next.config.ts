@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     turbopackCjsScopeHoisting: true,
     turbopackPluginRuntimeStrategy: 'workerThreads',
     cssChunking: { type: 'graph' },
+    sri: { algorithm: 'sha384' },
 
     // DX improvement
     requestInsights: true,
